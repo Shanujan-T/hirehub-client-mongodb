@@ -140,7 +140,7 @@ export async function getMyMemberships(): Promise<CommunityMember[]> {
   const { data } = await apiClient.get<{ community_members: CommunityMember[] }>(
     "/api/community-members/my"
   );
-  return data.community_members;
+  return Array.isArray(data.community_members) ? data.community_members : [];
 }
 
 export async function joinCommunity(communityId: number): Promise<CommunityMember> {

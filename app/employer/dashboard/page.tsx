@@ -69,9 +69,9 @@ export default function EmployerDashboardPage() {
         getContracts(),
         getMyEarnings(),
       ]);
-      setMemberships(membershipRows);
-      setContracts(contractRows);
-      setPayments(paymentRows);
+      setMemberships(Array.isArray(membershipRows) ? membershipRows : []);
+      setContracts(Array.isArray(contractRows) ? contractRows : []);
+      setPayments(Array.isArray(paymentRows) ? paymentRows : []);
     } catch (err) {
       setError(getErrorMessage(err, "Unable to load your Employer dashboard."));
     } finally {

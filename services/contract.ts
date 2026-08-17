@@ -8,7 +8,7 @@ import type {
 
 export async function getContracts(): Promise<Contract[]> {
   const { data } = await apiClient.get<{ contracts: Contract[] }>("/api/contracts");
-  return data.contracts;
+  return Array.isArray(data.contracts) ? data.contracts : [];
 }
 
 export async function getContractsNeedingAttention(): Promise<{
@@ -121,7 +121,7 @@ export async function clientApproveDeliverable(contractId: number) {
 
 export async function getMyEarnings(): Promise<Payment[]> {
   const { data } = await apiClient.get<{ payments: Payment[] }>("/api/payments/my-earnings");
-  return data.payments;
+  return Array.isArray(data.payments) ? data.payments : [];
 }
 
 export async function getPayments(): Promise<Payment[]> {
