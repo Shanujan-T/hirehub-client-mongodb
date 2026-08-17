@@ -6,6 +6,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  // Keep Turbopack anchored to this package. Without an explicit root, a
+  // globally/npx-resolved Next binary can incorrectly treat `app/` as the
+  // project directory and then fail to resolve this package's dependencies.
+  turbopack: {
+    root: __dirname,
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
